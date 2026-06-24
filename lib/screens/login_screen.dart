@@ -1,12 +1,13 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:instagram_clone/colors.dart';
+import 'package:instagram_clone/helper/dialogs.dart';
 import 'package:instagram_clone/screens/signup_screen.dart';
 import 'package:instagram_clone/widgets/my_button.dart';
 import 'package:instagram_clone/widgets/my_textfield.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
-
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
@@ -15,7 +16,40 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  bool _isLoading = false;
+
   @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _login() async {
+    if (_isLoading) return;
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    String email = emailController.text.trim();
+    String password = passwordController.text.trim();
+    try {
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+    } catch (e) {
+      Dialogs.showSnackbar(context, e.toString(), color: Colors.red);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -77,8 +111,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       text: 'Log in',
                       color: blueColor,
                       fontcolor: Colors.white,
-                      onTap: () {
+                      onTap: () async {
                         if (_formKey.currentState!.validate()) {
+                          await _login();
                           debugPrint("Form Valid");
 
                           debugPrint(emailController.text);

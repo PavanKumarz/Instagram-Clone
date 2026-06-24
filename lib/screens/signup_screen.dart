@@ -1,13 +1,14 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:instagram_clone/colors.dart';
+import 'package:instagram_clone/helper/dialogs.dart';
 import 'package:instagram_clone/screens/login_screen.dart';
 import 'package:instagram_clone/widgets/my_button.dart';
 import 'package:instagram_clone/widgets/my_textfield.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
-
   @override
   State<SignupScreen> createState() => _SignupScreenState();
 }
@@ -18,6 +19,7 @@ class _SignupScreenState extends State<SignupScreen> {
   final passwordController = TextEditingController();
   final usernameController = TextEditingController();
   final bioController = TextEditingController();
+  bool _isloading = false;
 
   @override
   void dispose() {
@@ -26,6 +28,30 @@ class _SignupScreenState extends State<SignupScreen> {
     usernameController.dispose();
     bioController.dispose();
     super.dispose();
+  }
+
+  Future<void> _signup() async {
+    if (_isloading) return;
+    setState(() {
+      _isloading = true;
+    });
+    String email = emailController.text.trim();
+    String password = passwordController.text.trim();
+
+    try {
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+    } catch (e) {
+      Dialogs.showSnackbar(context, e.toString(), color: Colors.red);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isloading = false;
+        });
+      }
+    }
   }
 
   @override
@@ -135,8 +161,8 @@ class _SignupScreenState extends State<SignupScreen> {
                       fontcolor: primaryColor,
                       onTap: () {
                         if (_formkey.currentState!.validate()) {
+                          _signup();
                           debugPrint('Form Valid');
-
                           debugPrint(usernameController.text);
                           debugPrint(emailController.text);
                           debugPrint(passwordController.text);
