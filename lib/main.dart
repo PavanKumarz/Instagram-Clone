@@ -1,6 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:instagram_clone/authgate.dart';
+import 'package:instagram_clone/bottom_navigation_handler.dart';
 import 'package:instagram_clone/colors.dart';
 import 'package:instagram_clone/firebase_options.dart';
 
@@ -23,7 +23,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: mobileBackgroundColor,
       ),
-      home: Authgate(),
+      home: BottomNavigationHandler(),
     );
   }
 }
