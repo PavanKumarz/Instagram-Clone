@@ -174,6 +174,31 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ],
                 ),
+                const SizedBox(height: 5),
+                Expanded(
+                  child: DefaultTabController(
+                    length: 2,
+                    child: Column(
+                      children: [
+                        const TabBar(
+                          tabs: [
+                            Tab(icon: Icon(Icons.grid_on)),
+                            Tab(icon: Icon(Icons.video_collection_outlined)),
+                          ],
+                        ),
+
+                        Expanded(
+                          child: TabBarView(
+                            children: [
+                              Center(child: Text("Posts")),
+                              Center(child: Text("Reels")),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ],
             ),
           ),

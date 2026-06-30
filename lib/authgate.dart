@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:instagram_clone/screens/home_screen.dart';
+import 'package:instagram_clone/bottom_navigation_handler.dart';
 import 'package:instagram_clone/screens/login_screen.dart';
 
 class Authgate extends StatefulWidget {
@@ -17,7 +17,7 @@ class _AuthgateState extends State<Authgate> {
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
         if (snapshot.hasData) {
-          return const HomeScreen();
+          return const BottomNavigationHandler();
         }
         return const LoginScreen();
       },
