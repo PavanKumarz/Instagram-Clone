@@ -67,7 +67,7 @@ class _CaptionScreenState extends State<CaptionScreen> {
         "caption": captionController.text.trim(),
         "postUrl": postUrl,
         "likes": [],
-        "datePublished": FieldValue.serverTimestamp(),
+        "datePublished": Timestamp.now(),
       });
 
       if (!mounted) return;
@@ -83,6 +83,12 @@ class _CaptionScreenState extends State<CaptionScreen> {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(e.toString())));
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
 
     if (mounted) {
